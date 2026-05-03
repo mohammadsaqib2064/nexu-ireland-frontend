@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --color-charcoal: #1A1A1A;
+  --color-champagne: #C5A059;
+  --color-off-white: #F9F9F9;
+  --font-sans: 'Montserrat', 'Inter', system-ui, sans-serif;
+}
+
+@import "tailwindcss";
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+}
+  
+  html, body {
+    @apply m-0 p-0;
+}
+
+body {
+    @apply bg-off-white text-charcoal font-sans antialiased min-h-screen;
+}
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-champagne to-champagne/80 bg-clip-text text-transparent;
+}
+}
+
+/* Custom Select Styling */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C5A059' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px;
+  padding-right: 2.5rem !important;
+}
