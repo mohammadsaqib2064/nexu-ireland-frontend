@@ -13,7 +13,6 @@ const ProtectedAdminRoute = ({ children, isVerified, loading }) => {
   const isAuthorizedRole = role === 'admin' || role === 'demo';
 
   if (loading) {
-    // Hold route decisions until boot auth check finishes.
     return (
       <div className="min-h-screen flex items-center justify-center bg-off-white">
         <div className="h-10 w-10 rounded-full border-4 border-champagne border-t-transparent animate-spin" />
@@ -22,7 +21,6 @@ const ProtectedAdminRoute = ({ children, isVerified, loading }) => {
   }
 
   if (!token || !isAuthorizedRole || !isVerified) {
-    // Any mismatch here means session is not trusted.
     return <Navigate to="/login" replace />;
   }
 
@@ -40,20 +38,17 @@ function App() {
       const hasAllowedRole = role === 'admin' || role === 'demo';
 
       if (!token || !hasAllowedRole) {
-        // No usable session in storage - treat as logged out.
         setIsVerified(false);
         setLoading(false);
         return;
       }
 
       try {
-        // Server is source of truth; localStorage alone is not enough.
         await api.get('/auth/me', {
           headers: { Authorization: `Bearer ${token}` },
         });
         setIsVerified(true);
       } catch (error) {
-        // Session is stale/tampered/expired - clear and fail closed.
         localStorage.clear();
         setIsVerified(false);
       } finally {

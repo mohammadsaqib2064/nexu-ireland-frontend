@@ -64,7 +64,6 @@ const AdminDashboard = () => {
   useEffect(() => {
     const token = localStorage.getItem('adminToken');
     const role = localStorage.getItem('adminRole');
-    // Quick guard so direct dashboard hits without session go back to login.
     if (!token || (role !== 'admin' && role !== 'demo')) {
       navigate('/login');
       return;
@@ -80,8 +79,8 @@ const AdminDashboard = () => {
       if (response.success) {
         setProperties(response.properties);
       }
-    } catch (error) {
-      // Keep screen usable even if fetch fails temporarily.
+    } catch {
+      // keep last known list
     } finally {
       setLoading(false);
     }
@@ -111,7 +110,6 @@ const AdminDashboard = () => {
     e.preventDefault();
     
     if (isDemoMode) {
-      // Demo account should never mutate property data.
       setDemoMessage('Actions are disabled in Demo Mode');
       setTimeout(() => setDemoMessage(''), 3000);
       return;
@@ -182,13 +180,6 @@ const AdminDashboard = () => {
     if (formData.images?.length) {
       formData.images.forEach((file) => propertyData.append('images', file));
     }
-    console.log('Submitting property form payload:', {
-      mode: editingProperty ? 'update' : 'create',
-      existingImages: formData.existingImages,
-      deletedImages,
-      newImagesCount: formData.images?.length || 0,
-    });
-    console.log('FormData entries:', Array.from(propertyData.entries()));
 
     try {
       const onUploadProgress = (progressEvent) => {
@@ -199,7 +190,6 @@ const AdminDashboard = () => {
       };
 
       if (editingProperty) {
-        // Update path keeps existing + deleted + new image intent together.
         await updateProperty(editingProperty._id, propertyData, token, onUploadProgress);
         setSuccessMessage('Property updated successfully!');
       } else {
@@ -365,7 +355,6 @@ const AdminDashboard = () => {
 
   const handleDeleteInquiry = async (inquiryId) => {
     if (isDemoMode) {
-      // Demo users can review leads but shouldn't remove them.
       setDemoMessage('Actions are disabled in Demo Mode');
       setTimeout(() => setDemoMessage(''), 3000);
       return;
@@ -469,7 +458,6 @@ const AdminDashboard = () => {
 
   const inquiriesCount = inquiries.length;
   const activeNotification = errorMessage
-    // One notification slot keeps feedback predictable.
     ? { type: 'error', message: errorMessage, icon: XCircle, bgClass: 'from-red-500 to-red-600' }
     : successMessage
       ? { type: 'success', message: successMessage, icon: CheckCircle, bgClass: 'from-green-500 to-green-600' }

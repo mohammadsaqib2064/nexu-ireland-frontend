@@ -16,7 +16,6 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Global safety net: any unauthorized response kills local session.
     if (error?.response?.status === 401) {
       localStorage.clear();
       window.location.href = '/login';
@@ -83,10 +82,10 @@ export const getPropertyById = async (id) => {
 
 export const createProperty = async (propertyData, token, onUploadProgress) => {
   try {
-    // Must stay multipart or files won't reach Multer/Cloudinary.
     const response = await api.post('/properties', propertyData, {
       headers: {
         Authorization: `Bearer ${token}`,
+        // multipart is required for Multer/Cloudinary
         'Content-Type': 'multipart/form-data',
       },
       onUploadProgress,
@@ -102,7 +101,6 @@ export const createProperty = async (propertyData, token, onUploadProgress) => {
 
 export const updateProperty = async (id, propertyData, token, onUploadProgress) => {
   try {
-    // Same upload path as create to keep edit flow predictable.
     const response = await api.put(`/properties/${id}`, propertyData, {
       headers: {
         Authorization: `Bearer ${token}`,

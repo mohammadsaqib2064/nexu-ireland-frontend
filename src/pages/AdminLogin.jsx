@@ -95,13 +95,7 @@ const AdminLogin = () => {
 
         <div className="mt-6 text-center space-y-3">
           <p className="text-xs text-charcoal/60">
-            Restricted Access. Need a Full Admin Demo?{' '}
-            <a
-              href="mailto:[YOUR_EMAIL_PLACEHOLDER]"
-              className="text-champagne hover:text-champagne/80 font-medium transition-colors"
-            >
-              Contact the Developer
-            </a>
+            Restricted access.
           </p>
           <a href="/" className="text-champagne hover:underline text-sm block">
             ← Back to Home
